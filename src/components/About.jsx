@@ -11,7 +11,7 @@ const ServiceCard = lazy(() => import("./ServiceCard"));
 const About = () => {
   return (
     <>
-      <motion.div id="about" variants={textVariant()}>
+      <motion.div variants={textVariant()}>
         <p className={styles.sectionSubText}>Introduction</p>
         <h2 className={styles.sectionHeadText}>Overview.</h2>
       </motion.div>
@@ -20,16 +20,16 @@ const About = () => {
         variants={fadeIn("", "", 0.1, 1)}
         initial="hidden"
         whileInView="show"
+        viewport={{ once: true, amount: 0.1 }}
         className="mt-4 text-secondary text-[17px] max-w-5xl leading-[30px]"
       >
-        I'm a Computer and Systems Engineering graduate (Class of 2025) with a
-        strong focus on web development. Over the past few years, I’ve built 15+
-        projects — some delivered to real clients — using modern tools like
-        React, Next.js, and Tailwind CSS. I care deeply about clean design,
-        performance, and user experience. Currently, I’m sharpening my frontend
-        skills while exploring backend development to grow as a full-stack
-        engineer. I also led the frontend team at GDG On Campus for 2 years,
-        mentoring and building with amazing teams.
+        I&apos;m a Computer and Systems Engineering graduate (Class of 2025) and
+        Software Engineer building production web and desktop applications. Over
+        the past few years, I&apos;ve delivered 15+ projects — including real
+        client platforms — using React, Next.js, TypeScript, and Tailwind CSS,
+        alongside backend systems with NestJS, PostgreSQL, Redis, C# (.NET), and
+        self-hosted Docker/Coolify deployments. I also led the frontend team at
+        GDG On Campus Zagazig, mentoring developers and conducting code reviews.
       </motion.p>
       <div className="mt-20 flex flex-wrap gap-10 justify-center">
         <Suspense fallback={<Loading />}>

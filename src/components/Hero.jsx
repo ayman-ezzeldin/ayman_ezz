@@ -61,7 +61,7 @@ const Hero = () => {
             }}
             className={`${styles.heroHeadText} font-semibold leading-[1.05]`}
           >
-            Hi, I'm <span className={styles.gridentText}>Ayman M Ezzedlin</span>
+            Hi, I&apos;m <span className={styles.gridentText}>Ayman M Ezzeldin</span>
           </motion.h1>
 
           {/* Role */}
@@ -188,7 +188,7 @@ const Hero = () => {
           delay: 1.5,
           duration: 0.6,
         }}
-        className=" hidden absolute bottom-8 left-1/2 z-10 md:flex -translate-x-1/2 items-center justify-center xs:bottom-10"
+        className="hidden absolute bottom-4 left-1/2 z-10 md:flex -translate-x-1/2 items-center justify-center"
       >
         <a
           href="#about"

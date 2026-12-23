@@ -38,16 +38,24 @@ const FeedbackCard = ({
 );
 
 const Feedbacks = () => {
+  const isSingle = testimonials.length === 1;
+
   return (
     <div className="mt-12 bg-black-100 rounded-[20px]">
       <div
-        className={`${styles.padding} bg-tertiary rounded-2xl min-h-[300px]`}
+        className={`${styles.padding} bg-tertiary rounded-2xl min-h-[260px]`}
       >
         <motion.div variants={textVariant()} className="flex flex-col">
           <p className={styles.sectionSubText}>What others say</p>
           <h2 className={styles.sectionHeadText}>Testimonials</h2>
         </motion.div>
-        <div className="mt-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 justify-center gap-7">
+        <div
+          className={`mt-14 grid gap-7 ${
+            isSingle
+              ? "grid-cols-1 max-w-2xl"
+              : "grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
+          }`}
+        >
           {testimonials.map((test, index) => (
             <FeedbackCard key={test.name} index={index} {...test} />
           ))}

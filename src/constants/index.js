@@ -84,28 +84,26 @@ const technologies = [
 
 const experiences = [
   {
-    title: "Full Stack Developer Trainee",
-    company_name: "Digital Egypt Pioneers Initiative (DEPI)",
-    icon: depi,
+    title: "Software Engineer",
+    company_name: "National Company for Roads",
+    icon: web,
     iconBg: "#fff",
-    date: "May 2024 – November 2024",
+    date: "June 2026 – Present",
     points: [
-      "Undergoing intensive hands-on training in full stack web development.",
-      "Learning advanced frontend and backend technologies, deployment, and best practices.",
-      "Participating in real-world projects and collaborative development teams.",
+      "Develop, maintain, and troubleshoot the toll card collection system used on national roads, minimizing downtime.",
+      "Build C# (.NET) desktop applications hosted on company servers with SQL Server to streamline workflows across departments.",
     ],
   },
   {
     title: "Frontend Developer (React.js & Next.js)",
-    company_name: "GDSG ZAG",
+    company_name: "Freelance",
     icon: reactjs,
     iconBg: "#fff",
     date: "October 2023 – Present",
     points: [
-      "Developed and maintained 15+ web applications using React.js and Next.js.",
-      "Focused on building responsive, high-performance UIs with attention to user experience and design consistency.",
-      "Collaborated with designers and team members to deliver clean, scalable code and reusable components.",
-      "Reviewed code, shared feedback, and contributed to overall code quality and team growth.",
+      "Delivered 5+ client projects with responsive, high-performance UIs using Next.js, React, and Tailwind CSS.",
+      "Implemented SEO optimizations that improved client website traffic by up to 30%.",
+      "Integrated frontends with REST APIs, CMS platforms, and self-hosted Docker/Coolify deployments.",
     ],
   },
   {
@@ -116,9 +114,19 @@ const experiences = [
     date: "October 2023 – September 2025",
     points: [
       "Guided the frontend team within the GDG core team, overseeing project workflows and timelines.",
-      "Improved team coordination and collaboration across different roles.",
-      "Supported junior developers through mentorship and hands-on code reviews.",
-      "Helped deliver production-level community-driven web projects.",
+      "Mentored developers in HTML, CSS, JavaScript, and React through workshops and hands-on code reviews.",
+      "Helped deliver community-driven web projects and organized technical sessions.",
+    ],
+  },
+  {
+    title: "Full Stack Developer Trainee",
+    company_name: "Digital Egypt Pioneers Initiative (DEPI)",
+    icon: depi,
+    iconBg: "#fff",
+    date: "May 2024 – November 2024",
+    points: [
+      "Completed intensive hands-on training in full-stack web development covering frontend, backend, and deployment.",
+      "Collaborated on project-based deliverables, freelancing practices, and software engineering workflows.",
     ],
   },
   {
@@ -136,7 +144,7 @@ const experiences = [
   {
     title: "B.Sc. in Computer and Systems Engineering",
     company_name: "Zagazig University",
-    icon: engZag, // replace with university icon
+    icon: engZag,
     iconBg: "#fff",
     date: "October 2020 – July 2025",
     points: [
@@ -150,26 +158,9 @@ const testimonials = [
   {
     testimonial:
       "I thought it was impossible to make a website as beautiful as our product, but Ayman proved me wrong.",
-    name: "karam yassin",
+    name: "Karam Yassin",
     designation: "CEO",
-    company: "ZAG ENG",
-    image: "https://randomuser.me/api/portraits/women/4.jpg",
-  },
-  {
-    testimonial:
-      "I've never met a web developer who truly cares about their clients' success like Ayman does.",
-    name: "Chris Brown",
-    designation: "COO",
-    company: "DEF Corp",
-    image: "https://randomuser.me/api/portraits/men/5.jpg",
-  },
-  {
-    testimonial:
-      "After Ayman optimized our website, our traffic increased by 50%. We can't thank them enough!",
-    name: "Lisa Wang",
-    designation: "CTO",
-    company: "456 Enterprises",
-    image: "https://randomuser.me/api/portraits/women/6.jpg",
+    company: "Zag Eng",
   },
 ];
 
@@ -177,11 +168,13 @@ const frontend_projects = [
   // Lumina
   {
     name: "Lumina Media Agency",
+    featured: true,
+    category: "Client",
     description:
-      "an advertising agency specializing in providing creative and comprehensive solutions in the field of advertising and marketing.",
+      "An advertising and marketing agency website built for performance, bilingual content, and lead generation.",
     tags: [
       {
-        name: "Next JS",
+        name: "Next.js",
         color: "green-text-gradient",
       },
       {
@@ -189,7 +182,7 @@ const frontend_projects = [
         color: "blue-text-gradient",
       },
       {
-        name: "Google sheets",
+        name: "Google Sheets",
         color: "pink-text-gradient",
       },
     ],
@@ -199,11 +192,13 @@ const frontend_projects = [
   // Hala
   {
     name: "Hala Hotel",
+    featured: true,
+    category: "Client",
     description:
-      "Hala Hotel is a leading hotel chain in Saud Arabia, known for its luxurious accommodations, exceptional services, and exceptional experiences.",
+      "A multilingual hotel chain website in Saudi Arabia featuring responsive layouts, localization, and modern booking-focused UX.",
     tags: [
       {
-        name: "Next JS",
+        name: "Next.js",
         color: "green-text-gradient",
       },
       {
@@ -220,12 +215,14 @@ const frontend_projects = [
   },
   // Dokkan
   {
-    name: "Al_Dokkan",
+    name: "Al Dokkan",
+    featured: true,
+    category: "Full-Stack",
     description:
-      "Al Dokkan is a leading online marketplace in Egypt, offering a wide range of Books and services for individuals and businesses.",
+      "An online marketplace in Egypt offering books and services for individuals and businesses with a full-stack architecture.",
     tags: [
       {
-        name: "Next JS",
+        name: "Next.js",
         color: "green-text-gradient",
       },
       {
@@ -242,16 +239,18 @@ const frontend_projects = [
   },
   // mff store
   {
-    name: "MFF Store",
+    name: "MFF Systems Store",
+    featured: true,
+    category: "Client",
     description:
-      "MFF Systems is a fire safety and security e-commerce platform offering alarms, extinguishers, CCTV systems, and professional installation services.",
+      "Fire safety and security e-commerce platform offering alarms, extinguishers, CCTV systems, and professional installation services.",
     tags: [
       {
-        name: "React JS",
+        name: "React",
         color: "green-text-gradient",
       },
       {
-        name: "Tailwind",
+        name: "Tailwind CSS",
         color: "blue-text-gradient",
       },
     ],
@@ -261,19 +260,21 @@ const frontend_projects = [
   // aino
   {
     name: "AINO",
+    featured: true,
+    category: "AI · Graduation Project",
     description:
-      "Built with modern AI capabilities, it allows users to generate, design, and preview outputs instantly from prompts as an interactive web app.",
+      "Node-based AI workflow builder allowing users to generate, chain, and preview prompt outputs in real time across 1000+ nodes.",
     tags: [
       {
-        name: "React JS",
+        name: "React",
         color: "green-text-gradient",
       },
       {
-        name: "Tailwind",
+        name: "Tailwind CSS",
         color: "blue-text-gradient",
       },
       {
-        name: "React flow",
+        name: "React Flow",
         color: "pink-text-gradient",
       },
     ],
@@ -283,15 +284,17 @@ const frontend_projects = [
   // alhelal systems
   {
     name: "Alhelal Systems",
+    featured: true,
+    category: "Client",
     description:
-      "Al Helal Systems is a leading Egyptian company specializing in fire alarms, firefighting, and security systems. With over 9 years of experience, we have served more than 800 clients across Egypt, providing top-notch design, installation, and maintenance services.",
+      "Corporate website for an Egyptian fire safety and security provider (9+ years, 800+ clients), optimized for SEO and fast page loads.",
     tags: [
       {
-        name: "Next JS",
+        name: "Next.js",
         color: "green-text-gradient",
       },
       {
-        name: "Tailwind",
+        name: "Tailwind CSS",
         color: "blue-text-gradient",
       },
     ],
@@ -300,20 +303,21 @@ const frontend_projects = [
   },
   // portfolio
   {
-    name: "My portfolio",
+    name: "Personal Portfolio",
+    category: "Frontend",
     description:
-      "A modern and interactive portfolio web application built with React and Three.js, showcasing my professional experience, technical skills, and project portfolio. Features include smooth animations, 3D visualizations, responsive design, and an integrated contact form for seamless communication.",
+      "Interactive portfolio web application built with React and Three.js showcasing projects, experience, and contact integration.",
     tags: [
       {
-        name: "React JS",
+        name: "React",
         color: "green-text-gradient",
       },
       {
-        name: "Three js",
+        name: "Three.js",
         color: "pink-text-gradient",
       },
       {
-        name: "Tailwind",
+        name: "Tailwind CSS",
         color: "blue-text-gradient",
       },
     ],
@@ -324,8 +328,9 @@ const frontend_projects = [
   // world app
   {
     name: "World App",
+    category: "Frontend",
     description:
-      "A responsive web application showcasing various interactive features and smooth animations. Built with HTML and CSS, this project demonstrates modern web design principles, including scroll animations, hover effects, and dynamic content presentation for an engaging user experience.",
+      "Responsive showcase website exploring scroll animations, hover effects, and dynamic content layouts built with HTML and CSS.",
     tags: [
       {
         name: "HTML",
@@ -342,9 +347,10 @@ const frontend_projects = [
   },
   // kasper
   {
-    name: "Kapser",
+    name: "Kasper",
+    category: "Frontend",
     description:
-      "Kasper is a creative design showcase website featuring modern UI/UX design principles. Built with HTML and CSS, this project demonstrates clean layouts, artistic typography, smooth transitions, and responsive design techniques for presenting creative work and services.",
+      "Creative design showcase website featuring clean layouts, smooth transitions, and responsive design built with HTML and CSS.",
     tags: [
       {
         name: "HTML",
@@ -362,15 +368,16 @@ const frontend_projects = [
   // zag family
   {
     name: "Zag Family",
+    category: "Frontend",
     description:
-      "Web-based platform that allows users to search, and manage data from various providers, providing a convenient and efficient solution for students and needs.",
+      "Web-based platform helping students search, filter, and manage provider data efficiently with Excel integration.",
     tags: [
       {
-        name: "Next JS",
+        name: "Next.js",
         color: "green-text-gradient",
       },
       {
-        name: "Tailwind",
+        name: "Tailwind CSS",
         color: "blue-text-gradient",
       },
       {
@@ -554,13 +561,14 @@ const backend_projects = [
 const ui_projects = [
   // Dokkan
   {
-    name: "Al_Dokkan",
+    name: "Al Dokkan UI",
+    category: "UI / Figma",
     description:
-      "Al Dokkan is a leading online marketplace in Egypt, offering a wide range of Books and services for individuals and businesses.",
+      "UI design system and storefront screens for the Al Dokkan online bookstore and services marketplace.",
     tags: [
       {
         name: "Figma",
-        color: "text-blue-600",
+        color: "text-blue-400",
       },
     ],
     image: dokkan,
