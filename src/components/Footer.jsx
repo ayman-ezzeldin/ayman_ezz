@@ -25,12 +25,12 @@ const Footer = () => {
           className={`mx-auto flex flex-col justify-evenly items-center mt-6 max-w-md text-center leading-relaxed ${styles.gridentText} `}
         >
           <a
-            href="mailto:aymanmae12@gmail.com"
-            className="mb-4 flex gap-2 items-center justify-center md:justify-start"
+            href="mailto:ayman.ezzeldin.dev@gmail.com"
+            className="mb-4 flex gap-2 items-center justify-center md:justify-start hover:text-white transition-colors"
           >
             <span className="me-3 [&>svg]:h-5 [&>svg]:w-5">
               <svg
-                aria-label="الاتصال عبر البريد الالكتروني aymanmae12@gmail.com"
+                aria-hidden="true"
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 24 24"
                 fill="currentColor"
@@ -39,15 +39,15 @@ const Footer = () => {
                 <path d="M22.5 6.908V6.75a3 3 0 00-3-3h-15a3 3 0 00-3 3v.158l9.714 5.978a1.5 1.5 0 001.572 0L22.5 6.908z" />
               </svg>
             </span>
-            aymanmae12@gmail.com
+            ayman.ezzeldin.dev@gmail.com
           </a>
           <a
             href="tel:+201275574271"
-            className="mb-4 flex gap-1 items-center justify-center md:justify-start"
+            className="mb-4 flex gap-1 items-center justify-center md:justify-start hover:text-white transition-colors"
           >
             <span className="me-3 [&>svg]:h-5 [&>svg]:w-5">
               <svg
-                aria-label="الاتصال برقم الهاتف 01275574271"
+                aria-hidden="true"
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 24 24"
                 fill="currentColor"
@@ -75,7 +75,6 @@ const Footer = () => {
             >
               <span className="sr-only">Facebook</span>
               <svg
-                aria-label="Conect with me on Facebook"
                 className="h-6 w-6 hover:text-white text-gray-400"
                 fill="currentColor"
                 viewBox="0 0 24 24"
@@ -149,27 +148,6 @@ const Footer = () => {
                 aria-hidden="true"
               >
                 <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5A4.25 4.25 0 0 0 16.25 3.5h-8.5zm8.75 2a.75.75 0 0 1 .102 1.493L16.5 7a.75.75 0 0 1-.102-1.493L16.5 5.5zm-4.25 2.25a4.25 4.25 0 1 1 0 8.5a4.25 4.25 0 0 1 0-8.5zm0 1.5a2.75 2.75 0 1 0 0 5.5a2.75 2.75 0 0 0 0-5.5z" />
-              </svg>
-            </a>
-          </li>
-
-          <li>
-            <a
-              href="https://ipn.eg/S/ayman3102/instapay/3A072n"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Pay with InstaPay"
-              className="text-gray-700 transition hover:text-white"
-            >
-              <span className="sr-only">InstaPay</span>
-              <svg
-                className="h-6 w-6 text-gray-400 hover:text-white"
-                viewBox="0 0 48 48"
-                fill="currentColor"
-                aria-hidden="true"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path d="M24 4C13.1 4 4 13.1 4 24s9.1 20 20 20 20-9.1 20-20S34.9 4 24 4zm-2 29.5l-7-7 2.12-2.12L22 27.88l10.88-10.88L35 19.12l-13 13z" />
               </svg>
             </a>
           </li>

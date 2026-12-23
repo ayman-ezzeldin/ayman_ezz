@@ -1,87 +1,103 @@
-import Tilt from "react-parallax-tilt";
 import { demo, github } from "../assets";
-import { motion } from "framer-motion";
-import { fadeIn } from "../utils/motion";
 
 const ProjectCard = ({
-  index,
   name,
   description,
-  tags,
+  tags = [],
   image,
+  category,
   source_code_link,
   source_demo_link,
 }) => {
   return (
-    <motion.div
-    // variants={fadeIn("", "spring", index * 0.05, 0.3)}
-    // initial="hidden"
-    // whileInView="show"
-    // viewport={{ once: true, amount: 0.1 }}
-    >
-      <Tilt
-        options={{
-          max: 45,
-          scale: 1,
-          speed: 450,
-        }}
-        className="bg-tertiary w-full h-full p-5 rounded-2xl flex flex-col"
-      >
-        <div className="relative w-full h-[280px] flex-shrink-0">
-          <img
-            loading="lazy"
-            src={image}
-            alt="project_image"
-            className="w-full h-full object-cover aspect-square rounded-2xl"
-          />
+    <article className="group bg-[#151030] border border-white/10 hover:border-[#38bdf8]/40 rounded-2xl overflow-hidden flex flex-col h-full transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/40">
+      {/* Thumbnail */}
+      <div className="relative w-full aspect-[16/10] overflow-hidden bg-black-200 flex-shrink-0">
+        <img
+          loading="lazy"
+          src={image}
+          alt={`${name} project preview`}
+          className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#151030]/80 via-transparent to-transparent" />
 
-          <div className="absolute inset-0 flex gap-1 justify-end m-3 card-img_hover">
-            {source_demo_link && (
-              <div
-                onClick={() => window.open(source_demo_link, "_blank")}
-                className="black-gradient w-10 h-10 rounded-full flex justify-center items-center cursor-pointer"
-              >
-                <img
-                  loading="lazy"
-                  src={demo}
-                  alt="source code"
-                  className="w-1/2 h-1/2 object-contain aspect-square"
-                />
-              </div>
-            )}
-            {source_code_link && (
-              <div
-                onClick={() => window.open(source_code_link, "_blank")}
-                className="black-gradient w-10 h-10 rounded-full flex justify-center items-center cursor-pointer"
-              >
-                <img
-                  src={github}
-                  alt="source code"
-                  className="w-1/2 h-1/2 object-contain aspect-square"
-                />
-              </div>
-            )}
-          </div>
-        </div>
+        {category && (
+          <span className="absolute top-3 left-3 px-2.5 py-1 text-[11px] font-medium tracking-wide text-white bg-black/65 backdrop-blur-md border border-white/15 rounded-full">
+            {category}
+          </span>
+        )}
+      </div>
 
-        <div className="mt-5 flex flex-col justify-between flex-1 min-h-0">
-          <h3 className="text-white font-bold text-[24px]">{name}</h3>
-          <p className="mt-2 text-secondary text-[14px] line-clamp-3">
-            {description}
-          </p>
-          <div className="mt-4 flex flex-wrap gap-2">
+      {/* Body */}
+      <div className="p-4 sm:p-5 flex flex-col flex-1 min-w-0">
+        <h3 className="text-white font-bold text-[19px] sm:text-[21px] leading-snug line-clamp-1">
+          {name}
+        </h3>
+
+        <p className="mt-2 text-secondary text-[13.5px] sm:text-[14px] leading-relaxed line-clamp-3">
+          {description}
+        </p>
+
+        {/* Tech tags */}
+        {tags.length > 0 && (
+          <div className="mt-4 flex flex-wrap gap-1.5">
             {tags.map((tag) => (
-              <p
+              <span
                 key={`${name}-${tag.name}`}
-                className={`text-[14px] ${tag.color}`}
+                className={`text-[11.5px] font-medium px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 ${tag.color}`}
               >
-                #{tag.name}
-              </p>
+                {tag.name}
+              </span>
             ))}
           </div>
-        </div>
-      </Tilt>
-    </motion.div>
+        )}
+
+        {/* Action footer */}
+        {(source_demo_link || source_code_link) && (
+          <div className="mt-auto pt-4">
+            <div className="pt-3.5 border-t border-white/10 flex items-center gap-2.5">
+              {source_demo_link && (
+                <a
+                  href={source_demo_link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Open live demo for ${name}`}
+                  className="flex-1 inline-flex items-center justify-center gap-2 min-h-[38px] px-3 py-2 rounded-lg text-[13px] font-medium text-white bg-[#0ea5e9]/90 hover:bg-[#0ea5e9] transition-colors focus:outline-none focus:ring-2 focus:ring-[#38bdf8]/60"
+                >
+                  <img
+                    src={demo}
+                    alt=""
+                    aria-hidden="true"
+                    className="w-3.5 h-3.5 object-contain"
+                  />
+                  <span>Live Demo</span>
+                </a>
+              )}
+
+              {source_code_link && (
+                <a
+                  href={source_code_link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`View source code for ${name} on GitHub`}
+                  className={`${
+                    source_demo_link ? "flex-none px-3.5" : "flex-1 px-3"
+                  } inline-flex items-center justify-center gap-2 min-h-[38px] py-2 rounded-lg text-[13px] font-medium text-white-100 bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 transition-colors focus:outline-none focus:ring-2 focus:ring-white/40`}
+                >
+                  <img
+                    src={github}
+                    alt=""
+                    aria-hidden="true"
+                    className="w-4 h-4 object-contain"
+                  />
+                  <span>Code</span>
+                </a>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+    </article>
   );
 };
 
