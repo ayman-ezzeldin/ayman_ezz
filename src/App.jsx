@@ -17,6 +17,7 @@ import { Toaster } from "react-hot-toast";
 const Works = lazy(() => import("./components/Works"));
 const StarsCanvas = lazy(() => import("./components/canvas/Stars"));
 const NotFound = lazy(() => import("./Pages/NotFound"));
+const ProjectDetails = lazy(() => import("./Pages/ProjectDetails"));
 
 function App() {
   return (
@@ -58,6 +59,7 @@ function App() {
               }
             />
 
+            <Route path="/projects/:slug" element={<ProjectDetails />} />
             <Route path="/privacy" element={<Privacy />} />
 
             <Route path="*" element={<NotFound />} />
