@@ -24,6 +24,7 @@ import guessGame from "../assets/guessGame.jpg";
 import depi from "../assets/depiEN.webp";
 import engZag from "../assets/engZag.webp";
 import nationalRoads from "../assets/nationalRoads.png";
+import jooTravel from "../assets/jooTravel.jpg";
 import weather from "../assets/weather.webp";
 import hala from "../assets/hala.webp";
 import dokkan from "../assets/dokkan.webp";
@@ -244,7 +245,7 @@ const frontend_projects = [
       { name: "Tailwind v4", color: "pink-text-gradient" },
       { name: "Framer Motion", color: "orange-text-gradient" },
     ],
-    image: null,
+    image: jooTravel,
     source_demo_link: "https://joo-travle.vercel.app",
     overview:
       "A travel platform frontend built on the latest Next.js 16 and React 19 stack with Turbopack Tailwind v4 styling and smooth Framer Motion interactions.",
