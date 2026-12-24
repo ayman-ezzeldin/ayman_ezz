@@ -67,7 +67,7 @@ const Footer = () => {
         <ul className="mt-6 flex justify-center items-center gap-6 md:gap-8">
           <li>
             <a
-              href="https://www.facebook.com/ayman.ezz.581525/"
+              href="https://www.facebook.com/ayman2ezz/"
               rel="noreferrer"
               target="_blank"
               aria-label="Connect with me on Facebook"
