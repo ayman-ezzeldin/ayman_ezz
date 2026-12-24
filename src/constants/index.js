@@ -271,6 +271,7 @@ const frontend_projects = [
       { name: "React Flow", color: "pink-text-gradient" },
     ],
     image: aino,
+    source_code_link: "https://github.com/ayman-ezzeldin/AiGen",
     source_demo_link: "https://ai-gen-jmaz.vercel.app/",
     overview:
       "AINO is my Computer & Systems Engineering graduation project — a visual, node-based AI workflow builder that lets users construct, connect, and run prompt pipelines without writing Python or advanced AI code.",
@@ -354,6 +355,7 @@ const frontend_projects = [
       { name: "MongoDB", color: "pink-text-gradient" },
     ],
     image: dokkan,
+    source_code_link: "https://github.com/ayman-ezzeldin/dokkan",
     source_demo_link: "https://dokkan-two.vercel.app/en",
     overview:
       "Al Dokkan is an online marketplace for books and services in Egypt, covering both the UI/UX design (Figma) and the full-stack Next.js + Express + MongoDB implementation.",
@@ -433,7 +435,7 @@ const frontend_projects = [
       },
     ],
     image: portfolio,
-    source_code_link: "https://github.com/Ayman-ezzeldin/ayman_ezz",
+    source_code_link: "https://github.com/ayman-ezzeldin/ayman_ezz",
     source_demo_link: "https://ayman-ezz.vercel.app",
   },
   // world app
