@@ -165,141 +165,251 @@ const testimonials = [
 ];
 
 const frontend_projects = [
-  // Lumina
+  // Nexus Commerce (Full-Stack Monorepo)
   {
-    name: "Lumina Media Agency",
-    featured: true,
-    category: "Client",
-    description:
-      "An advertising and marketing agency website built for performance, bilingual content, and lead generation.",
-    tags: [
-      {
-        name: "Next.js",
-        color: "green-text-gradient",
-      },
-      {
-        name: "Shadcn UI",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "Google Sheets",
-        color: "pink-text-gradient",
-      },
-    ],
-    image: lumina,
-    source_demo_link: "https://luminamedia.agency",
-  },
-  // Hala
-  {
-    name: "Hala Hotel",
-    featured: true,
-    category: "Client",
-    description:
-      "A multilingual hotel chain website in Saudi Arabia featuring responsive layouts, localization, and modern booking-focused UX.",
-    tags: [
-      {
-        name: "Next.js",
-        color: "green-text-gradient",
-      },
-      {
-        name: "Shadcn UI",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "i18next",
-        color: "pink-text-gradient",
-      },
-    ],
-    image: hala,
-    source_demo_link: "https://hala-hotel-lemon.vercel.app/en",
-  },
-  // Dokkan
-  {
-    name: "Al Dokkan",
+    slug: "nexus-commerce",
+    name: "Nexus Commerce",
     featured: true,
     category: "Full-Stack",
+    status: "in-development",
+    role: "Full-Stack Engineer",
+    year: "2026",
+    accentGradient: "from-[#0ea5e9]/30 via-[#6366f1]/25 to-[#151030]",
     description:
-      "An online marketplace in Egypt offering books and services for individuals and businesses with a full-stack architecture.",
+      "Multi-vendor e-commerce platform monorepo built with Next.js Store & Admin apps, NestJS API, Prisma, PostgreSQL, Redis, and Docker Compose.",
     tags: [
-      {
-        name: "Next.js",
-        color: "green-text-gradient",
-      },
-      {
-        name: "Express",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "MongoDB",
-        color: "pink-text-gradient",
-      },
+      { name: "Next.js", color: "green-text-gradient" },
+      { name: "NestJS", color: "pink-text-gradient" },
+      { name: "PostgreSQL", color: "blue-text-gradient" },
+      { name: "Redis", color: "orange-text-gradient" },
+      { name: "Docker", color: "blue-text-gradient" },
     ],
-    image: dokkan,
-    source_demo_link: "https://dokkan-two.vercel.app/en",
+    image: null,
+    overview:
+      "Nexus Commerce is an enterprise-oriented multi-vendor e-commerce workspace designed to separate storefront, admin dashboard, and backend API cleanly inside a single pnpm monorepo.",
+    highlights: [
+      "Monorepo workspace orchestration using pnpm workspaces across backend (NestJS), store (Next.js), and admin dashboard (Next.js).",
+      "Containerized local infrastructure running PostgreSQL and Redis via Docker Compose with Prisma ORM migrations and studio tooling.",
+      "Independent build and runtime scripts for each service, ready for multi-container production deployment on VPS/Coolify.",
+    ],
+    architecture:
+      "pnpm Monorepo → apps/backend (NestJS :4000 + Prisma + PostgreSQL + Redis) · apps/frontend/store (Next.js :3000) · apps/frontend/admin (Next.js :3001).",
   },
-  // mff store
+  // Postiz Self-Hosted & n8n Automation
   {
-    name: "MFF Systems Store",
+    slug: "postiz-coolify-n8n",
+    name: "Postiz Self-Hosted & n8n Automation",
     featured: true,
-    category: "Client",
+    category: "DevOps · Automation",
+    status: "self-hosted",
+    role: "Infrastructure & Automation Engineer",
+    year: "2026",
+    accentGradient: "from-[#10b981]/30 via-[#0ea5e9]/20 to-[#151030]",
     description:
-      "Fire safety and security e-commerce platform offering alarms, extinguishers, CCTV systems, and professional installation services.",
+      "Self-hosted multi-container Postiz social scheduling stack deployed on a Linux VPS with Coolify, plus a custom n8n + Meta Graph API v23 workflow.",
     tags: [
-      {
-        name: "React",
-        color: "green-text-gradient",
-      },
-      {
-        name: "Tailwind CSS",
-        color: "blue-text-gradient",
-      },
+      { name: "Coolify", color: "green-text-gradient" },
+      { name: "Docker", color: "blue-text-gradient" },
+      { name: "n8n", color: "pink-text-gradient" },
+      { name: "Meta Graph API", color: "orange-text-gradient" },
     ],
-    image: mffstore,
-    source_demo_link: "https://mff-systems.com/en",
+    image: null,
+    source_demo_link: "https://postezz.luminamedia.agency/launches",
+    overview:
+      "Built and operated self-hosted social media publishing infrastructure for Lumina Media Agency — combining a multi-container Postiz deployment on Coolify with a custom n8n automation workflow for Facebook and Instagram.",
+    highlights: [
+      "Deployed and maintained Postiz (Next.js, NestJS, PostgreSQL, Redis, Temporal workflow engine) on a Linux VPS using Coolify, isolated Docker networks, persistent volumes, custom subdomains, and SSL.",
+      "Built an n8n workflow reading scheduled posts from Google Sheets (Service Account), converting Google Drive links to direct downloads, and resizing media dynamically via Cloudinary (1080×1920 Stories, 1080×1350 Instagram posts with blurred padding).",
+      "Integrated Meta Graph API v23.0 for Facebook feed/multi-image/video/story publishing (including chunked START → binary upload → FINISH) and Instagram single posts, Reels, Carousels, and Stories.",
+    ],
+    architecture:
+      "Linux VPS + Coolify → Docker Compose (Postiz App, PostgreSQL, Redis, Temporal) + SSL Reverse Proxy. Side workflow: Google Sheets → n8n → Cloudinary Transform → Meta Graph API v23.",
   },
-  // aino
+  // Joo Travel
   {
+    slug: "joo-travel",
+    name: "Joo Travel",
+    featured: true,
+    category: "Frontend",
+    status: "in-development",
+    role: "Frontend Engineer",
+    year: "2026",
+    accentGradient: "from-[#f59e0b]/25 via-[#ec4899]/20 to-[#151030]",
+    description:
+      "Modern travel web application built with Next.js 16, React 19, Tailwind CSS v4, and Framer Motion focusing on fluid UI transitions and performance.",
+    tags: [
+      { name: "Next.js 16", color: "green-text-gradient" },
+      { name: "React 19", color: "blue-text-gradient" },
+      { name: "Tailwind v4", color: "pink-text-gradient" },
+      { name: "Framer Motion", color: "orange-text-gradient" },
+    ],
+    image: null,
+    overview:
+      "A travel platform frontend built on the latest Next.js 16 and React 19 stack with Turbopack Tailwind v4 styling and smooth Framer Motion interactions.",
+    highlights: [
+      "Adopted Next.js 16 + React 19 with TypeScript and Tailwind CSS v4 (@tailwindcss/turbopack).",
+      "Crafted responsive, motion-rich travel layouts using Framer Motion and Lucide React icons.",
+    ],
+    architecture:
+      "Next.js 16 App Router · React 19 · TypeScript · Tailwind CSS v4 · Framer Motion.",
+  },
+  // aino (Graduation Project)
+  {
+    slug: "aino",
     name: "AINO",
     featured: true,
     category: "AI · Graduation Project",
+    status: "live",
+    role: "Frontend Lead & Performance Engineer",
+    year: "2025",
     description:
       "Node-based AI workflow builder allowing users to generate, chain, and preview prompt outputs in real time across 1000+ nodes.",
     tags: [
-      {
-        name: "React",
-        color: "green-text-gradient",
-      },
-      {
-        name: "Tailwind CSS",
-        color: "blue-text-gradient",
-      },
-      {
-        name: "React Flow",
-        color: "pink-text-gradient",
-      },
+      { name: "React", color: "green-text-gradient" },
+      { name: "Tailwind CSS", color: "blue-text-gradient" },
+      { name: "React Flow", color: "pink-text-gradient" },
     ],
     image: aino,
     source_demo_link: "https://ai-gen-jmaz.vercel.app/",
+    overview:
+      "AINO is my Computer & Systems Engineering graduation project — a visual, node-based AI workflow builder that lets users construct, connect, and run prompt pipelines without writing Python or advanced AI code.",
+    highlights: [
+      "Built an interactive visual graph editor using React, Tailwind CSS, and React Flow supporting real-time prompt-to-output generation via OpenAI API.",
+      "Optimized rendering and interaction performance for large workflows with 1000+ nodes while keeping panning, zooming, and editing responsive.",
+      "Designed a modular node system so users can chain inputs, models, and outputs visually and inspect results immediately inside the browser.",
+    ],
+    challenges: [
+      "Preventing unnecessary re-renders across hundreds of connected nodes during drag, zoom, and live state updates.",
+      "Keeping the workflow canvas usable and intuitive for non-technical users building multi-step AI pipelines.",
+    ],
+    architecture:
+      "React SPA → React Flow Canvas Engine → OpenAI API Integration → Real-time Node State & Output Preview.",
   },
-  // alhelal systems
+  // Lumina
   {
+    slug: "lumina-media-agency",
+    name: "Lumina Media Agency",
+    featured: true,
+    category: "Client",
+    status: "live",
+    role: "Full-Stack Developer",
+    year: "2025 – 2026",
+    description:
+      "An advertising and marketing agency website built for performance, bilingual content, and lead generation.",
+    tags: [
+      { name: "Next.js", color: "green-text-gradient" },
+      { name: "Shadcn UI", color: "blue-text-gradient" },
+      { name: "Google Sheets", color: "pink-text-gradient" },
+    ],
+    image: lumina,
+    source_demo_link: "https://luminamedia.agency",
+    overview:
+      "A production agency website for Lumina Media specializing in creative advertising and marketing solutions, featuring dynamic content management, multilingual support, and lead capture.",
+    highlights: [
+      "Built with Next.js, TypeScript, Shadcn UI, and modern animations for fast, polished presentation across devices.",
+      "Integrated Sanity CMS, bilingual support (next-intl), and form validation (React Hook Form + Zod) for maintainable content workflows.",
+      "Connected lead forms directly with Google Sheets for lightweight operational tracking.",
+    ],
+  },
+  // Hala
+  {
+    slug: "hala-hotel",
+    name: "Hala Hotel",
+    featured: true,
+    category: "Client",
+    status: "live",
+    role: "Frontend Developer",
+    year: "2025",
+    description:
+      "A multilingual hotel chain website in Saudi Arabia featuring responsive layouts, localization, and modern booking-focused UX.",
+    tags: [
+      { name: "Next.js", color: "green-text-gradient" },
+      { name: "Shadcn UI", color: "blue-text-gradient" },
+      { name: "i18next", color: "pink-text-gradient" },
+    ],
+    image: hala,
+    source_demo_link: "https://hala-hotel-lemon.vercel.app/en",
+    overview:
+      "Corporate and hospitality platform for a hotel chain in Saudi Arabia, delivering responsive Arabic/English localization and a refined browsing experience.",
+    highlights: [
+      "Implemented full i18n support (Arabic RTL / English LTR) using i18next.",
+      "Built clean, accessible UI components with Next.js and Shadcn UI tailored for mobile and desktop guests.",
+    ],
+  },
+  // Dokkan
+  {
+    slug: "al-dokkan",
+    name: "Al Dokkan",
+    featured: true,
+    category: "Full-Stack",
+    status: "live",
+    role: "Full-Stack Developer",
+    year: "2025",
+    description:
+      "An online marketplace in Egypt offering books and services for individuals and businesses with a full-stack architecture.",
+    tags: [
+      { name: "Next.js", color: "green-text-gradient" },
+      { name: "Express", color: "blue-text-gradient" },
+      { name: "MongoDB", color: "pink-text-gradient" },
+    ],
+    image: dokkan,
+    source_demo_link: "https://dokkan-two.vercel.app/en",
+    overview:
+      "Al Dokkan is an online marketplace for books and services in Egypt, covering both the UI/UX design (Figma) and the full-stack Next.js + Express + MongoDB implementation.",
+    highlights: [
+      "Designed storefront flows in Figma and translated them into a responsive Next.js frontend.",
+      "Connected catalog browsing and marketplace operations to a REST API built with Express and MongoDB.",
+    ],
+  },
+  // mff store (Delivered Client — Offline)
+  {
+    slug: "mff-systems-store",
+    name: "MFF Systems Store",
+    featured: true,
+    category: "Client",
+    status: "offline",
+    role: "Frontend Developer",
+    year: "2025",
+    description:
+      "Fire safety and security e-commerce platform offering alarms, extinguishers, CCTV systems, and professional installation services.",
+    tags: [
+      { name: "React", color: "green-text-gradient" },
+      { name: "Tailwind CSS", color: "blue-text-gradient" },
+    ],
+    image: mffstore,
+    overview:
+      "An e-commerce storefront delivered for MFF Systems, a fire safety and security provider offering fire alarms, extinguishers, CCTV systems, and installation services.",
+    highlights: [
+      "Delivered a responsive product catalog, category browsing, and checkout experience using React and Tailwind CSS.",
+      "Structured product information and service requests clearly to support both B2B and individual buyers.",
+    ],
+    offlineNote:
+      "This project was delivered to a real client; the live domain is currently offline/no longer maintained by the client, so the case study is preserved here as proof of work.",
+  },
+  // alhelal systems (Delivered Client — Offline)
+  {
+    slug: "alhelal-systems",
     name: "Alhelal Systems",
     featured: true,
     category: "Client",
+    status: "offline",
+    role: "Frontend Developer",
+    year: "2025",
     description:
       "Corporate website for an Egyptian fire safety and security provider (9+ years, 800+ clients), optimized for SEO and fast page loads.",
     tags: [
-      {
-        name: "Next.js",
-        color: "green-text-gradient",
-      },
-      {
-        name: "Tailwind CSS",
-        color: "blue-text-gradient",
-      },
+      { name: "Next.js", color: "green-text-gradient" },
+      { name: "Tailwind CSS", color: "blue-text-gradient" },
     ],
     image: alhelal,
-    source_demo_link: "https://alhelalsystems.com/en",
+    overview:
+      "A corporate marketing and lead-generation website delivered for Al Helal Systems, an Egyptian fire safety, firefighting, and security systems company with 9+ years of experience and 800+ clients.",
+    highlights: [
+      "Built with Next.js and Tailwind CSS focused on Core Web Vitals, mobile responsiveness, and SEO visibility.",
+      "Showcased company services, installation expertise, and client trust signals to drive business inquiries.",
+    ],
+    offlineNote:
+      "This project was delivered to a real client; the live domain is currently offline/no longer maintained by the client, so the case study is preserved here as proof of work.",
   },
   // portfolio
   {
