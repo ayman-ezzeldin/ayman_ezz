@@ -23,6 +23,7 @@ import kasper from "../assets/kasper.jpg";
 import guessGame from "../assets/guessGame.jpg";
 import depi from "../assets/depiEN.webp";
 import engZag from "../assets/engZag.webp";
+import nationalRoads from "../assets/nationalRoads.png";
 import weather from "../assets/weather.webp";
 import hala from "../assets/hala.webp";
 import dokkan from "../assets/dokkan.webp";
@@ -86,7 +87,7 @@ const experiences = [
   {
     title: "Software Engineer",
     company_name: "National Company for Roads",
-    icon: web,
+    icon: nationalRoads,
     iconBg: "#fff",
     date: "June 2026 – Present",
     points: [
