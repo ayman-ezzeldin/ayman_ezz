@@ -231,7 +231,7 @@ const frontend_projects = [
     name: "Joo Travel",
     featured: true,
     category: "Frontend",
-    status: "in-development",
+    status: "live",
     role: "Frontend Engineer",
     year: "2026",
     accentGradient: "from-[#f59e0b]/25 via-[#ec4899]/20 to-[#151030]",
@@ -244,6 +244,7 @@ const frontend_projects = [
       { name: "Framer Motion", color: "orange-text-gradient" },
     ],
     image: null,
+    source_demo_link: "https://joo-travle.vercel.app",
     overview:
       "A travel platform frontend built on the latest Next.js 16 and React 19 stack with Turbopack Tailwind v4 styling and smooth Framer Motion interactions.",
     highlights: [
