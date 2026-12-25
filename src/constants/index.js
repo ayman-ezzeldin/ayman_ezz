@@ -167,6 +167,42 @@ const testimonials = [
 ];
 
 const frontend_projects = [
+  // rosheta.care (Flagship Full-Stack Healthcare Platform)
+  {
+    slug: "rosheta-care",
+    name: "rosheta.care",
+    featured: true,
+    category: "Full-Stack · Flagship",
+    status: "in-development",
+    role: "Full-Stack Architect & Developer",
+    year: "2026",
+    accentGradient: "from-[#0f766e]/50 via-[#0d9488]/30 to-[#151030]",
+    description:
+      "Egyptian smart medical records & geospatial doctor map platform built across 10 sprints with NestJS 12, PostgreSQL/PostGIS, Prisma, Next.js 14 PWA, Leaflet, and Arabic PDF QR cards.",
+    tags: [
+      { name: "Next.js 14", color: "green-text-gradient" },
+      { name: "NestJS 12", color: "pink-text-gradient" },
+      { name: "PostGIS", color: "blue-text-gradient" },
+      { name: "Prisma", color: "green-text-gradient" },
+      { name: "PWA", color: "orange-text-gradient" },
+    ],
+    image: null,
+    overview:
+      "rosheta.care is an end-to-end Egyptian healthcare platform designed to digitize patient medical records and make clinics/hospitals discoverable via an interactive geospatial map and smart tokenized QR medical cards.",
+    highlights: [
+      "Architected separate backend (rosheta-api: NestJS 12, Prisma ORM, PostgreSQL 16 + PostGIS, Swagger) and frontend (rosheta-web: Next.js 14 App Router, PWA via Serwist, TanStack React Query, Zustand) delivered across 10 planned sprints.",
+      "Built smart tokenized QR Code medical ID cards with emergency life-saving banners (blood type, allergies, chronic conditions), PIN protection, family scoping, and instant doctor scanning without app installation.",
+      "Engineered dynamic Arabic/RTL PDF generation (pdf-lib, arabic-persian-reshaper, bidi-js, qrcode) for printable medical ID cards and selective clinical doctor reports.",
+      "Implemented interactive clustered Leaflet maps synced with geospatial PostGIS nearest-doctor search, dark mode, SSR doctor profile pages, Schema.org JSON-LD, dynamic OG metadata, sitemaps, and sharp/HEIC image pipelines.",
+      "Hardened with JWT + Passport + bcrypt + Helmet + rate throttling + compression, 24h in-memory specialty caching with instant admin invalidation, Docker Compose (PostGIS), and Vitest unit/E2E testing.",
+    ],
+    challenges: [
+      "Rendering properly shaped Arabic RTL text inside generated PDF medical cards and clinical reports using pdf-lib + bidi-js + arabic-persian-reshaper.",
+      "Balancing instant emergency data access for first responders with PIN/token security and family-level access scoping.",
+    ],
+    architecture:
+      "rosheta-web (Next.js 14 PWA · Leaflet · React Query · Zustand) ↔ rosheta-api (NestJS 12 · JWT/RBAC · Swagger · pdf-lib · sharp · Vitest) ↔ PostgreSQL 16 + PostGIS (Docker Compose).",
+  },
   // Nexus Commerce (Full-Stack Monorepo)
   {
     slug: "nexus-commerce",
