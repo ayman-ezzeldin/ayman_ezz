@@ -25,6 +25,9 @@ import depi from "../assets/depiEN.webp";
 import engZag from "../assets/engZag.webp";
 import nationalRoads from "../assets/nationalRoads.png";
 import jooTravel from "../assets/jooTravel.jpg";
+import roshetaHero from "../assets/roshetaHero.jpg";
+import roshetaScanner from "../assets/roshetaScanner.png";
+import roshetaCard from "../assets/roshetaCard.jpg";
 import weather from "../assets/weather.webp";
 import hala from "../assets/hala.webp";
 import dokkan from "../assets/dokkan.webp";
@@ -186,7 +189,21 @@ const frontend_projects = [
       { name: "Prisma", color: "green-text-gradient" },
       { name: "PWA", color: "orange-text-gradient" },
     ],
-    image: null,
+    image: roshetaHero,
+    gallery: [
+      {
+        src: roshetaScanner,
+        title: "Smart QR Scanner",
+        caption:
+          "Camera-based QR scanning with fallback short-code lookup (no app install required for doctors).",
+      },
+      {
+        src: roshetaCard,
+        title: "Digital & Printable Medical ID Card",
+        caption:
+          "Smart emergency card featuring blood type, insurance details, and tokenized QR access.",
+      },
+    ],
     overview:
       "rosheta.care is an end-to-end Egyptian healthcare platform designed to digitize patient medical records and make clinics/hospitals discoverable via an interactive geospatial map and smart tokenized QR medical cards.",
     highlights: [

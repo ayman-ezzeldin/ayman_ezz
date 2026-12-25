@@ -221,6 +221,41 @@ const ProjectDetails = () => {
 
         {/* Details sections */}
         <div className="mt-12 grid grid-cols-1 gap-8">
+          {project.gallery?.length > 0 && (
+            <section className="p-6 sm:p-8 rounded-2xl bg-[#151030] border border-white/10">
+              <h2 className="text-xl sm:text-2xl font-bold text-white">
+                Screens &amp; UI Highlights
+              </h2>
+              <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-6">
+                {project.gallery.map((item, idx) => (
+                  <figure
+                    key={idx}
+                    className="rounded-xl overflow-hidden border border-white/10 bg-black/30 flex flex-col"
+                  >
+                    <div className="w-full aspect-[16/10] bg-[#0b0f19] overflow-hidden">
+                      <img
+                        loading="lazy"
+                        src={item.src}
+                        alt={item.title}
+                        className="w-full h-full object-cover object-top"
+                      />
+                    </div>
+                    <figcaption className="p-4">
+                      <p className="text-white font-semibold text-sm sm:text-base">
+                        {item.title}
+                      </p>
+                      {item.caption && (
+                        <p className="mt-1 text-secondary text-xs sm:text-sm leading-relaxed">
+                          {item.caption}
+                        </p>
+                      )}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </section>
+          )}
+
           {project.highlights?.length > 0 && (
             <section className="p-6 sm:p-8 rounded-2xl bg-[#151030] border border-white/10">
               <h2 className="text-xl sm:text-2xl font-bold text-white">
