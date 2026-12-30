@@ -14,7 +14,9 @@ const Works = () => {
       ...frontend_projects,
       ...backend_projects,
       ...ui_projects,
-    ].filter((project) => project.featured);
+    ]
+      .filter((project) => project.featured)
+      .sort((a, b) => (a.featuredOrder ?? 99) - (b.featuredOrder ?? 99));
 
     const all = [...frontend_projects, ...backend_projects, ...ui_projects];
 
