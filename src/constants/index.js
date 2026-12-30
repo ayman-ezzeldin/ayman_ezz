@@ -703,6 +703,43 @@ const frontend_projects = [
 
 const backend_projects = [
   {
+    slug: "ai-automation-lab",
+    name: "AI Automation Lab",
+    featured: true,
+    category: "AI · Full-Stack · ERP",
+    status: "self-hosted",
+    role: "Full-Stack & AI Automation Engineer",
+    year: "2026",
+    accentGradient: "from-[#2563eb]/45 via-[#7c3aed]/35 to-[#151030]",
+    description:
+      "End-to-end 10-step AI Sales Agent, Semantic RAG, Invoice Vision OCR, n8n + Telegram automation, PostgreSQL/pgvector, and Odoo 20 External JSON-2 API platform.",
+    tags: [
+      { name: "TypeScript", color: "blue-text-gradient" },
+      { name: "Gemini API", color: "pink-text-gradient" },
+      { name: "pgvector", color: "green-text-gradient" },
+      { name: "n8n", color: "orange-text-gradient" },
+      { name: "Odoo 20", color: "pink-text-gradient" },
+    ],
+    image: null,
+    source_code_link: "https://github.com/ayman-ezzeldin/ai-automation-lab",
+    overview:
+      "A progressive 10-step self-hosted AI automation platform built with TypeScript and zero-cost tools: combining a grounded bilingual (Arabic/English) Sales AI Agent, semantic RAG over store policies, multimodal Invoice Vision extraction with Zod + math verification, n8n + Telegram alerts, PostgreSQL/pgvector persistence, and live Odoo 20 ERP integration via the new External JSON-2 API.",
+    highlights: [
+      "Built a multi-turn Sales AI Agent (Gemini 3.5 Flash Lite) with Tool Calling (listProducts, getProductPrice, searchPolicies, createOrder) and deterministic TypeScript guardrails preventing hallucinated customer names, phone numbers, prices, or unavailable brands.",
+      "Implemented Semantic RAG over Arabic/English store policies using gemini-embedding-2 (3072-dim vectors) stored in PostgreSQL 16 + pgvector and queried via SQL cosine distance (<=>).",
+      "Engineered a multimodal Invoice Vision extractor (images & PDFs, including tilted/low-contrast phone photos) with strict JSON responseSchema, Zod validation, automatic 503/429 retry logic, and deterministic line-item/subtotal/VAT math checks flagging READY_TO_SYNC vs. NEEDS_REVIEW.",
+      "Containerized PostgreSQL + pgvector, self-hosted n8n, and Odoo 20 via Docker Compose, wiring fire-and-forget order webhooks to n8n for instant Arabic Telegram Bot alerts.",
+      "Integrated Odoo 20 External JSON-2 API (POST /json/2/<model>/<method>) with Bearer API Key auth for live product catalog lookup (with automatic PostgreSQL fallback), automatic CRM Lead creation (crm.lead), and Draft Vendor Bill syncing (account.move) from the split-screen Web Dashboard.",
+    ],
+    challenges: [
+      "Preventing LLM hallucinations when required tool parameters were missing (e.g., guessing a placeholder name) by enforcing user-message verification guardrails in backend code.",
+      "Ensuring accounting accuracy on imperfect Arabic/English invoice photos by instructing the model not to fix math errors and validating every calculation deterministically in TypeScript.",
+      "Adopting Odoo 20's new External JSON-2 API and matching pgvector column dimensions exactly to gemini-embedding-2 (3072 dimensions).",
+    ],
+    architecture:
+      "Web Dashboard (Live Arabic/English Chat + Split-Screen Invoice Reviewer) ↔ TypeScript HTTP API ↔ Gemini 3.5 Flash Lite / gemini-embedding-2 ↔ PostgreSQL 16 + pgvector (products, orders, chat_messages, policy_chunks) · n8n Webhook → Telegram Bot · Odoo 20 JSON-2 API (product.template, crm.lead, res.partner, account.move).",
+  },
+  {
     name: "Courses Management System",
     description:
       "A small project that simulates a courses management system built with Node.js and Express, allowing admin to manage courses and students",
