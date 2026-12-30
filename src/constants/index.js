@@ -744,6 +744,56 @@ const backend_projects = [
     ],
     architecture:
       "Web Dashboard (Live Arabic/English Chat + Split-Screen Invoice Reviewer) ↔ TypeScript HTTP API ↔ Gemini 3.5 Flash Lite / gemini-embedding-2 ↔ PostgreSQL 16 + pgvector (products, orders, chat_messages, policy_chunks) · n8n Webhook → Telegram Bot · Odoo 20 JSON-2 API (product.template, crm.lead, res.partner, account.move).",
+    architectureLayers: [
+      {
+        label: "Core Request Flow",
+        connector: "↔",
+        nodes: [
+          {
+            title: "Web Dashboard",
+            badge: "Frontend",
+            accent: "border-sky-400/50 from-sky-500/15",
+            details: "Live Arabic/English Chat · Typing Indicator · Split-Screen Invoice Reviewer",
+          },
+          {
+            title: "TypeScript HTTP API",
+            badge: "Backend",
+            accent: "border-indigo-400/50 from-indigo-500/15",
+            details: "Tool Calling · Code Guardrails · Zod + Math Check · Retry Logic",
+          },
+          {
+            title: "Gemini AI Engine",
+            badge: "LLM & Vision",
+            accent: "border-violet-400/50 from-violet-500/15",
+            details: "gemini-3.5-flash-lite · Vision OCR · gemini-embedding-2 (3072-dim)",
+          },
+        ],
+      },
+      {
+        label: "Connected Data, Automation & ERP (Docker Compose)",
+        connector: "·",
+        nodes: [
+          {
+            title: "PostgreSQL 16 + pgvector",
+            badge: "Database & RAG",
+            accent: "border-emerald-400/50 from-emerald-500/15",
+            details: "products · orders · chat_messages · policy_chunks (<=> cosine)",
+          },
+          {
+            title: "n8n → Telegram Bot",
+            badge: "Automation",
+            accent: "border-amber-400/50 from-amber-500/15",
+            details: "POST /webhook/new-order · Instant Arabic Order Alerts",
+          },
+          {
+            title: "Odoo 20 ERP",
+            badge: "JSON-2 API",
+            accent: "border-pink-400/50 from-pink-500/15",
+            details: "product.template · crm.lead · res.partner · account.move (Draft Bill)",
+          },
+        ],
+      },
+    ],
   },
   {
     name: "Courses Management System",

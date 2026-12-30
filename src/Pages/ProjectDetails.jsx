@@ -282,14 +282,121 @@ const ProjectDetails = () => {
             </section>
           )}
 
-          {project.architecture && (
+          {(project.architectureLayers?.length > 0 || project.architecture) && (
             <section className="p-6 sm:p-8 rounded-2xl bg-[#151030] border border-white/10">
               <h2 className="text-xl sm:text-2xl font-bold text-white">
                 Architecture Overview
               </h2>
-              <p className="mt-4 font-mono text-xs sm:text-sm text-sky-200 bg-black/40 border border-white/10 rounded-xl p-4 leading-relaxed overflow-x-auto">
-                {project.architecture}
-              </p>
+
+              {project.architectureLayers?.length > 0 ? (
+                <div className="mt-6 flex flex-col items-stretch gap-3">
+                  {project.architectureLayers.map((layer, layerIdx) => (
+                    <div key={layerIdx} className="flex flex-col gap-3">
+                      {layerIdx > 0 && (
+                        <div className="flex justify-center py-1" aria-hidden="true">
+                          <div className="flex flex-col items-center">
+                            <span className="w-px h-5 bg-gradient-to-b from-sky-400/70 to-violet-400/70" />
+                            <span className="text-sky-300 text-sm leading-none -mt-1">
+                              ↓
+                            </span>
+                          </div>
+                        </div>
+                      )}
+
+                      <div className="rounded-2xl border border-white/10 bg-[#0b0f19]/80 p-4 sm:p-5">
+                        {layer.label && (
+                          <p className="text-[11px] uppercase tracking-[0.18em] text-secondary font-semibold mb-4">
+                            {layer.label}
+                          </p>
+                        )}
+                        <div className="flex flex-col lg:flex-row items-stretch justify-between gap-3">
+                          {layer.nodes.map((node, nodeIdx) => (
+                            <div
+                              key={nodeIdx}
+                              className="flex flex-col lg:flex-row items-center gap-3 flex-1 min-w-0"
+                            >
+                              <div
+                                className={`w-full h-full rounded-xl border ${
+                                  node.accent || "border-sky-400/40 from-sky-500/15"
+                                } bg-gradient-to-br to-[#151030] p-4 flex flex-col justify-center`}
+                              >
+                                {node.badge && (
+                                  <span className="text-[10px] uppercase tracking-[0.15em] text-sky-200/90 font-semibold">
+                                    {node.badge}
+                                  </span>
+                                )}
+                                <p className="mt-1 text-white font-bold text-sm sm:text-base">
+                                  {node.title}
+                                </p>
+                                {node.details && (
+                                  <p className="mt-1.5 text-secondary text-xs leading-relaxed">
+                                    {node.details}
+                                  </p>
+                                )}
+                              </div>
+                              {nodeIdx < layer.nodes.length - 1 && layer.connector !== "·" && (
+                                <span
+                                  aria-hidden="true"
+                                  className="text-sky-300/80 font-bold text-lg flex-shrink-0 rotate-90 lg:rotate-0"
+                                >
+                                  {layer.connector || "→"}
+                                </span>
+                              )}
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="mt-6 rounded-2xl border border-white/10 bg-[#0b0f19]/80 p-4 sm:p-5">
+                  <div className="flex flex-col lg:flex-row flex-wrap items-stretch justify-center gap-3">
+                    {project.architecture
+                      .split(/\s*(↔|→|·)\s*/)
+                      .filter(Boolean)
+                      .reduce((acc, token, idx) => {
+                        if (token === "↔" || token === "→" || token === "·") {
+                          acc.push({ type: "arrow", label: token });
+                        } else {
+                          const match = token.match(/^([^(]+?)(?:\s*\((.+)\))?\.?$/);
+                          acc.push({
+                            type: "node",
+                            title: match ? match[1].trim() : token.trim(),
+                            details: match && match[2] ? match[2].trim() : "",
+                            key: idx,
+                          });
+                        }
+                        return acc;
+                      }, [])
+                      .map((item, idx) =>
+                        item.type === "arrow" ? (
+                          <span
+                            key={`arrow-${idx}`}
+                            aria-hidden="true"
+                            className="self-center text-sky-300/80 font-bold text-lg rotate-90 lg:rotate-0"
+                          >
+                            {item.label}
+                          </span>
+                        ) : (
+                          <div
+                            key={`node-${idx}`}
+                            className="flex-1 min-w-[180px] rounded-xl border border-sky-400/30 bg-gradient-to-br from-sky-500/10 to-[#151030] p-4 flex flex-col justify-center"
+                          >
+                            <p className="text-white font-bold text-sm">
+                              {item.title}
+                            </p>
+                            {item.details && (
+                              <p className="mt-1.5 text-secondary text-xs leading-relaxed">
+                                {item.details}
+                              </p>
+                            )}
+                          </div>
+                        )
+                      )}
+                  </div>
+                </div>
+              )}
             </section>
           )}
         </div>
