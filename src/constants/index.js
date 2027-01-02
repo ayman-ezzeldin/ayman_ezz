@@ -280,8 +280,63 @@ const frontend_projects = [
       "Built an n8n workflow reading scheduled posts from Google Sheets (Service Account), converting Google Drive links to direct downloads, and resizing media dynamically via Cloudinary (1080×1920 Stories, 1080×1350 Instagram posts with blurred padding).",
       "Integrated Meta Graph API v23.0 for Facebook feed/multi-image/video/story publishing (including chunked START → binary upload → FINISH) and Instagram single posts, Reels, Carousels, and Stories.",
     ],
+    challenges: [
+      "Operating a multi-container stack (Next.js, NestJS, PostgreSQL, Redis, Temporal) reliably on a single Linux VPS with isolated Docker networks, persistent volumes, zero-downtime redeploys, and automated SSL via Coolify.",
+      "Normalizing inconsistent Google Drive media links and aspect ratios automatically into Meta-compliant formats (1080×1920 Stories, 1080×1350 Feed with blurred padding) without manual editing.",
+      "Handling Meta Graph API v23.0 video/story publishing constraints by implementing multi-step chunked upload flows (START → binary upload → FINISH) and container status polling before publishing Reels and Carousels.",
+    ],
     architecture:
       "Linux VPS + Coolify → Docker Compose (Postiz App, PostgreSQL, Redis, Temporal) + SSL Reverse Proxy. Side workflow: Google Sheets → n8n → Cloudinary Transform → Meta Graph API v23.",
+    architectureLayers: [
+      {
+        label: "Self-Hosted Postiz Stack (Linux VPS + Coolify)",
+        connector: "↔",
+        nodes: [
+          {
+            title: "Coolify + SSL Proxy",
+            badge: "Infra",
+            accent: "border-emerald-400/50 from-emerald-500/15",
+            details: "Linux VPS · Custom Subdomains · Automated SSL · Isolated Docker Network",
+          },
+          {
+            title: "Postiz Core",
+            badge: "App",
+            accent: "border-sky-400/50 from-sky-500/15",
+            details: "Next.js Dashboard · NestJS API · Social Scheduling Engine",
+          },
+          {
+            title: "Data & Orchestration",
+            badge: "Stateful",
+            accent: "border-indigo-400/50 from-indigo-500/15",
+            details: "PostgreSQL · Redis · Temporal Workflow Engine · Persistent Volumes",
+          },
+        ],
+      },
+      {
+        label: "Custom n8n Social Publishing Pipeline",
+        connector: "→",
+        nodes: [
+          {
+            title: "Google Sheets & Drive",
+            badge: "Source",
+            accent: "border-amber-400/50 from-amber-500/15",
+            details: "Service Account Auth · Schedule Queue · Direct Download Link Conversion",
+          },
+          {
+            title: "n8n + Cloudinary",
+            badge: "Automation",
+            accent: "border-violet-400/50 from-violet-500/15",
+            details: "Scheduled Triggers · Dynamic Resize (1080×1920 Stories / 1080×1350 Feed)",
+          },
+          {
+            title: "Meta Graph API v23.0",
+            badge: "Publish",
+            accent: "border-pink-400/50 from-pink-500/15",
+            details: "FB Feed / Video / Stories (Chunked Upload) · IG Posts, Reels & Carousels",
+          },
+        ],
+      },
+    ],
   },
   // Joo Travel
   {
