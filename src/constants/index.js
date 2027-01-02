@@ -191,6 +191,7 @@ const frontend_projects = [
       { name: "PWA", color: "orange-text-gradient" },
     ],
     image: roshetaHero,
+    demoVideo: "/videos/rosheta-care-demo.mp4",
     gallery: [
       {
         src: roshetaScanner,
