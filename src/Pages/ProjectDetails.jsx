@@ -183,9 +183,19 @@ const ProjectDetails = () => {
           )}
         </header>
 
-        {/* Preview Image or Visual Banner */}
-        <div className="mt-10 rounded-2xl overflow-hidden border border-white/10 bg-[#151030]">
-          {project.image ? (
+        {/* Preview Video, Image or Visual Banner */}
+        <div className="mt-10 rounded-2xl overflow-hidden border border-white/10 bg-[#070b14]">
+          {project.demoVideo ? (
+            <video
+              src={project.demoVideo}
+              controls
+              playsInline
+              preload="metadata"
+              className="w-full max-h-[560px] bg-[#070b14]"
+            >
+              Your browser does not support the video tag.
+            </video>
+          ) : project.image ? (
             <img
               src={project.image}
               alt={`${project.name} preview`}

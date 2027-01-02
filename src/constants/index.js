@@ -869,6 +869,7 @@ const backend_projects = [
       { name: "Redis", color: "pink-text-gradient" },
     ],
     image: null,
+    demoVideo: "/videos/whatsapp-ai-hub-demo.mp4",
     source_code_link: "https://github.com/ayman-ezzeldin/whatsapp-ai-hub",
     overview:
       "A production-style omnichannel AI support and sales platform built as a TypeScript monorepo (NestJS 10 API + Next.js 15 dashboard). It unifies Telegram Long Polling, Meta WhatsApp Cloud API webhooks, and a live Web Chat widget under one real-time inbox — combining Gemini AI with pgvector semantic RAG, Groq Whisper Arabic voice transcription, guardrailed order creation, human agent takeover, and usage/quota analytics.",
